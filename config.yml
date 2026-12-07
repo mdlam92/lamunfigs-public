@@ -33,3 +33,106 @@ textVerbosity: low
 composer:
   shape: box
   tokenRate: true
+memory:
+  backend: mnemopi
+memopi:
+  scoping: global
+  retainEveryTurn: 2
+disabledProviders:
+  - gitlab-duo
+retry:
+  maxRetries: 3
+  modelFallback: false
+  fallbackChains:
+    web:
+      - anthropic/claude-haiku-5-5
+      - openai-codex/gpt-6.2-sol
+      - google/gemini-3.8-flash
+magicKeywords:
+  ultrathink: true
+startup:
+  quiet: false
+task:
+  eager: preferred
+  agentModelOverrides:
+    scout: '@smol'
+  enableLsp: true
+  maxRecursionDepth: 3
+  showResolvedModelBadge: true
+  prewalk: true
+  isolation:
+    enabled: true
+  enableEffort: true
+  maxRuntimeMs: 0
+skills:
+  enableSkillCommands: false
+commands:
+  enableClaudeUser: false
+  enableClaudeProject: false
+  enableOpencodeUser: false
+  enableOpencodeProject: false
+secrets:
+  enabled: true
+todo:
+  remindersMax: 5
+mcp:
+  enableProjectConfig: false
+astGrep:
+  enabled: true
+edit:
+  mode: hashline
+advisor:
+  enabled: false
+  syncBacklog: 'off'
+contextPromotion:
+  enabled: true
+autolearn:
+  enabled: true
+  autoContinue: true
+snapcompact:
+  toolResults: true
+isolation:
+  backend: auto
+grep:
+  contextBefore: 3
+  contextAfter: 5
+extendedContext: true
+disabledExtensions:
+  - skill:ponytail-audit
+  - skill:ponytail-debt
+  - skill:ponytail-gain
+  - skill:ponytail-help
+  - rule:ts-no-any
+  - rule:ts-no-deprecated-leftovers
+  - rule:ts-no-dynamic-import
+  - rule:ts-no-inline-cast-access
+  - rule:ts-no-local-is-record
+  - rule:ts-no-return-type
+  - rule:ts-no-test-timers
+  - rule:ts-no-tiny-functions
+  - rule:ts-promise-with-resolvers
+  - rule:ts-redundant-clear-guard
+  - rule:ts-set-map
+  - rule:rs-box-leak
+  - rule:rs-future-prelude
+  - rule:rs-lazylock
+  - rule:rs-match-ergonomics
+  - rule:rs-parking-lot
+  - rule:rs-result-type
+  - rule:ts-bare-catch
+  - rule:ts-import-type
+compaction:
+  thresholdPercent: 70
+  idleEnabled: false
+  idleThresholdTokens: 300000
+ida:
+  enabled: false
+update:
+  auto: true
+browser:
+  tern: false
+providers:
+  webKeyless: false
+  fetch: native
+exa:
+  enabled: false
