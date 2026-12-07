@@ -1,0 +1,35 @@
+modelRoles:
+  slow: anthropic/claude-fable-5-2:high
+  plan: anthropic/claude-fable-5-2:high
+  commit: anthropic/claude-haiku-5-5:auto
+  task: google/gemini-4-neon:auto
+  tiny: anthropic/claude-sonnet-5-5:auto
+  advisor: anthropic/claude-fable-5-2:high
+  vision: anthropic/claude-sonnet-5-5:high
+  default: google/gemini-4-neon:medium
+  smol: google/gemini-4-neon:low
+  web: google/gemini-4-neon
+  memory: google/gemini-4-neon
+defaultThinkingLevel: auto
+symbolPreset: unicode
+colorBlindMode: true
+personality: pragmatic
+steeringMode: all
+hideThinkingBlock: false
+statusLine:
+  separator: powerline
+  preset: full
+  contextLine: embedded
+  sessionAccent: true
+  transparent: false
+tui:
+  tight: false
+  codexResetFireworks: true
+  titleSpinner: braille
+display:
+  showTokenUsage: true
+  cacheMissMarker: true
+textVerbosity: low
+composer:
+  shape: box
+  tokenRate: true
