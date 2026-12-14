@@ -1,23 +1,23 @@
 ---
 name: read-google-docs-with-comments
-description: "Read a private or shared-drive Google Doc, all tabs, comment threads/replies, and embedded diagrams using existing workstation Google authentication when no Google MCP connector is available."
+description: "Read a private or shared-drive Google Doc, including all tabs, comment threads, replies, and embedded diagrams."
 ---
 
 # Read a Google Doc and its comments
 
-Use for a user-authorized document review when direct URL reads fail or Google MCP tools are unavailable. Keep the document, comments, sharing, and authentication configuration unchanged.
+Use for a user-authorized document review. Keep the document, comments, sharing, and authentication configuration unchanged.
 
 ## Access
 
-1. Extract the document ID from the supplied URL. Prefer an existing authorized Google MCP connector if available.
-2. Use an existing authorized OAuth credential. If `gcloud` is already configured with the required scopes, capture `gcloud auth print-access-token` in memory. Never print the token, embed it in a command or URL, or save it to an artifact. Send it only as an Authorization header to Google APIs.
+1. Extract the document ID from the supplied URL.
+2. Use only existing authorized access. Never print tokens, embed them in commands or URLs, or save them to artifacts. Send bearer tokens only in Authorization headers to Google APIs.
 3. Read metadata:
    `GET https://www.googleapis.com/drive/v3/files/ID?supportsAllDrives=true&fields=id,name,mimeType`
    Use `supportsAllDrives=true` for shared-drive files. A 404 alone does not establish lack of authorization.
 4. Read the full document:
    `GET https://docs.googleapis.com/v1/documents/ID?includeTabsContent=true`
    Process every returned tab and recursive child tab, not merely the tab selected by the original URL.
-5. If existing authentication does not authorize access, report the actual failure. Do not initiate login, broaden scopes, change sharing, or extract browser credentials without user authorization. Existing ADC is a separate possible credential source, not guaranteed to exist or match the active gcloud principal.
+5. If access fails, report the actual failure. Do not initiate login, broaden scopes, change sharing, or extract browser credentials without user authorization.
 
 ## Comments and replies
 
