@@ -121,6 +121,9 @@ disabledExtensions:
   - rule:rs-result-type
   - rule:ts-bare-catch
   - rule:ts-import-type
+  - context-file:project:AGENTS.md
+  - context-file:user:AGENTS.md
+  - context-file:project:CLAUDE.md
 compaction:
   thresholdPercent: 70
   idleEnabled: false
