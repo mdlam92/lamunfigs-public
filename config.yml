@@ -10,6 +10,7 @@ modelRoles:
   smol: google/gemini-4-neon:low
   web: google/gemini-4-neon
   memory: google/gemini-4-neon
+  cheapo: dynamo/deepseek-ai/DeepSeek-V4.1-Flash-1017
 defaultThinkingLevel: auto
 symbolPreset: unicode
 colorBlindMode: true
@@ -55,7 +56,8 @@ startup:
 task:
   eager: preferred
   agentModelOverrides:
-    scout: '@smol'
+    scout: '@cheapo'
+    sonic: '@cheapo'
   enableLsp: true
   maxRecursionDepth: 3
   showResolvedModelBadge: true

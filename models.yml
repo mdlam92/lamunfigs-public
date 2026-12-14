@@ -1,4 +1,15 @@
 providers:
+  # Self-hosted OpenAI-compatible inference router (set type: dynamo or vllm)
+  dynamo:
+    type: dynamo
+    baseUrl: https://your-inference-endpoint.example/v1
+    auth: none
+    discovery:
+      type: openai-models-list
+      timeoutMs: 10000
+    compat:
+      streamFirstEventTimeoutMs: 0
+      streamIdleTimeoutMs: 900000
   openrouter:
     modelOverrides:
       deepseek/deepseek-v4-pro-0813:
